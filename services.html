@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bike Shop - Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="style.css" rel="stylesheet">
+    <script src="script.js" defer></script>
+</head>
+<body class="bg-white dark:bg-[#111] font-sans text-secondary dark:text-gray-200 flex flex-col min-h-screen relative transition-colors duration-300">
+    
+    <!-- Header -->
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-transparent py-4">
+        <div class="container mx-auto px-4 lg:px-8 flex justify-between items-center">
+            <div class="flex items-center">
+                <a href="index.html" class="text-2xl font-bold tracking-tighter text-secondary dark:text-white">
+                    BIKE<span class="text-primary">SHOP</span>
+                </a>
+            </div>
+            
+            <nav class="hidden lg:flex items-center space-x-6 xl:space-x-8">
+                <a href="index.html" class="text-secondary dark:text-gray-200 font-medium hover:text-primary transition-colors text-sm uppercase tracking-wide">Home</a>
+                <a href="#" class="text-secondary dark:text-gray-200 font-medium hover:text-primary transition-colors text-sm uppercase tracking-wide">About</a>
+                <a href="services.html" class="text-secondary dark:text-gray-200 font-medium hover:text-primary transition-colors text-sm uppercase tracking-wide text-primary">Services</a>
+                <a href="#" class="text-secondary dark:text-gray-200 font-medium hover:text-primary transition-colors text-sm uppercase tracking-wide">Blog</a>
+                <a href="shop.html" class="text-secondary dark:text-gray-200 font-medium hover:text-primary transition-colors text-sm uppercase tracking-wide">Shop</a>
+                <a href="#" class="text-secondary dark:text-gray-200 font-medium hover:text-primary transition-colors text-sm uppercase tracking-wide">FAQ</a>
+                <a href="contact.html" class="text-secondary dark:text-gray-200 font-medium hover:text-primary transition-colors text-sm uppercase tracking-wide">Contact</a>
+            </nav>
+
+             <div class="hidden lg:flex items-center space-x-5 text-secondary dark:text-white">
+                <a href="services.html" class="flex items-center gap-2 font-bold text-sm uppercase tracking-wide px-5 py-2 border-2 border-primary text-primary rounded-full hover:bg-primary hover:text-white transition-all duration-300 shadow-sm hover:shadow-md">
+                    <i data-lucide="help-circle" class="w-[18px] h-[18px]"></i>
+                    <span class="hidden xl:inline">Help & Service</span>
+                </a>
+                <button class="hover:text-primary transition-colors relative ml-2">
+                    <i data-lucide="heart" class="w-5 h-5"></i>
+                    <span class="absolute -top-2 -right-2 bg-primary text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                </button>
+                <button class="hover:text-primary transition-colors relative">
+                    <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                    <span class="absolute -top-2 -right-2 bg-primary text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">2</span>
+                </button>
+                 <!-- Dark Mode Toggle Button -->
+                <button id="theme-toggle" class="hover:text-primary transition-colors relative ml-2" aria-label="Toggle Dark Mode">
+                    <i data-lucide="moon" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="lg:hidden flex items-center">
+                <button id="mobile-menu-btn" class="text-secondary dark:text-white hover:text-primary">
+                    <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+                    <i data-lucide="x" id="close-icon" class="w-6 h-6 hidden"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div id="mobile-menu" class="hidden lg:hidden bg-white dark:bg-[#1a1a1a] absolute top-full left-0 w-full shadow-lg border-t border-gray-100 dark:border-gray-800 py-4 px-6 flex flex-col space-y-4">
+             <a href="index.html" class="text-secondary dark:text-gray-200 font-medium hover:text-primary transition-colors text-sm uppercase tracking-wide border-b border-gray-100 dark:border-gray-800 pb-2">Home</a>
+             <a href="services.html" class="text-secondary dark:text-gray-200 font-medium hover:text-primary transition-colors text-sm uppercase tracking-wide border-b border-gray-100 dark:border-gray-800 pb-2">Services</a>
+             <a href="shop.html" class="text-secondary dark:text-gray-200 font-medium hover:text-primary transition-colors text-sm uppercase tracking-wide border-b border-gray-100 dark:border-gray-800 pb-2">Shop</a>
+             <a href="contact.html" class="text-secondary dark:text-gray-200 font-medium hover:text-primary transition-colors text-sm uppercase tracking-wide border-b border-gray-100 dark:border-gray-800 pb-2">Contact</a>
+              <div class="flex items-center space-x-6 pt-2">
+                 <a href="services.html" class="flex items-center space-x-2 text-primary font-bold">
+                    <i data-lucide="help-circle" class="w-[18px] h-[18px]"></i> <span>Help & Service</span>
+                </a>
+                 <button class="flex items-center space-x-2 text-secondary dark:text-gray-200 hover:text-primary">
+                    <i data-lucide="shopping-cart" class="w-[18px] h-[18px]"></i> <span>Cart (2)</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow pt-20">
+        <div class="animate-fadeIn">
+            <!-- Page Header -->
+            <div class="bg-gray-100 dark:bg-[#1a1a1a] py-12 md:py-20 text-center border-b border-gray-200 dark:border-gray-800">
+                <h1 class="text-3xl md:text-5xl font-bold text-secondary dark:text-white mb-4">Help & Services</h1>
+                <div class="flex justify-center items-center text-sm text-gray-500 uppercase tracking-wide">
+                    <a href="index.html" class="cursor-pointer hover:text-primary transition-colors">Home</a>
+                    <span class="mx-2">/</span>
+                    <span class="text-primary font-medium">Services</span>
+                </div>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="container mx-auto px-4 lg:px-8 py-16 lg:py-24">
+                <div class="text-center mb-16 max-w-2xl mx-auto">
+                    <span class="text-primary font-bold tracking-widest uppercase text-sm mb-2 block">What We Do</span>
+                    <h2 class="text-3xl font-bold text-secondary dark:text-white mb-6">Professional Bike Care</h2>
+                    <p class="text-gray-500 leading-relaxed">
+                        Our master mechanics are certified to work on all types of bicycles, from vintage road bikes to modern e-bikes.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Service 1 -->
+                    <div class="bg-white dark:bg-[#1a1a1a] p-8 rounded-xl shadow-lg border border-gray-100 dark:border-gray-800 hover:shadow-xl transition-all hover:-translate-y-1 group">
+                        <div class="w-14 h-14 bg-orange-50 dark:bg-orange-900/20 rounded-full flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                            <i data-lucide="wrench" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-secondary dark:text-white mb-3">Full Tune-Up</h3>
+                        <p class="text-gray-500 mb-6 leading-relaxed text-sm h-20">Complete inspection and adjustment of brakes, gears, and bearings. We wash, lube, and polish your frame.</p>
+                        <div class="flex items-center justify-between border-t border-gray-100 dark:border-gray-800 pt-4">
+                            <span class="font-bold text-primary text-lg">$89.99</span>
+                            <button class="text-sm font-bold uppercase tracking-wide text-secondary dark:text-white hover:text-primary transition-colors">Book Now</button>
+                        </div>
+                    </div>
+                    <!-- Service 2 -->
+                    <div class="bg-white dark:bg-[#1a1a1a] p-8 rounded-xl shadow-lg border border-gray-100 dark:border-gray-800 hover:shadow-xl transition-all hover:-translate-y-1 group">
+                        <div class="w-14 h-14 bg-orange-50 dark:bg-orange-900/20 rounded-full flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                            <i data-lucide="zap" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-secondary dark:text-white mb-3">E-Bike Diagnostics</h3>
+                        <p class="text-gray-500 mb-6 leading-relaxed text-sm h-20">Comprehensive electrical system check for all major e-bike brands. We update firmware and test battery health.</p>
+                        <div class="flex items-center justify-between border-t border-gray-100 dark:border-gray-800 pt-4">
+                            <span class="font-bold text-primary text-lg">$59.99</span>
+                            <button class="text-sm font-bold uppercase tracking-wide text-secondary dark:text-white hover:text-primary transition-colors">Book Now</button>
+                        </div>
+                    </div>
+                     <!-- Service 3 -->
+                     <div class="bg-white dark:bg-[#1a1a1a] p-8 rounded-xl shadow-lg border border-gray-100 dark:border-gray-800 hover:shadow-xl transition-all hover:-translate-y-1 group">
+                        <div class="w-14 h-14 bg-orange-50 dark:bg-orange-900/20 rounded-full flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                            <i data-lucide="settings" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-secondary dark:text-white mb-3">Custom Builds</h3>
+                        <p class="text-gray-500 mb-6 leading-relaxed text-sm h-20">Dreaming of a unique ride? We build custom bikes from the frame up.</p>
+                        <div class="flex items-center justify-between border-t border-gray-100 dark:border-gray-800 pt-4">
+                            <span class="font-bold text-primary text-lg">Free</span>
+                            <button class="text-sm font-bold uppercase tracking-wide text-secondary dark:text-white hover:text-primary transition-colors">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="bg-secondary text-white py-16">
+                <div class="container mx-auto px-4 lg:px-8 flex flex-col md:flex-row items-center justify-between">
+                    <div class="mb-8 md:mb-0 text-center md:text-left">
+                        <h2 class="text-3xl font-bold mb-2">Need a Quick Repair?</h2>
+                        <p class="text-gray-400">Bring your bike in for a free assessment anytime during business hours.</p>
+                    </div>
+                    <a href="contact.html" class="bg-primary hover:bg-orange-600 text-white px-8 py-4 rounded font-bold uppercase tracking-wide transition-all shadow-lg hover:shadow-xl">
+                        Contact Support
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Floating Chat Widget (Bottom Left) -->
+    <div id="chat-widget" class="fixed bottom-8 left-8 z-50 flex flex-col items-start gap-4 font-sans">
+        <!-- Chat Window -->
+        <div id="chat-window" class="chat-hidden w-80 bg-white rounded-lg shadow-2xl overflow-hidden border border-gray-200 origin-bottom-left">
+            <!-- Header -->
+            <div class="bg-[#FFC107] p-4 flex justify-between items-center text-secondary">
+                <h3 class="font-bold">Live Chat</h3>
+                <button id="chat-close" class="hover:bg-black/10 rounded-full p-1 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <!-- Body -->
+            <div class="p-4 bg-gray-50 h-64 overflow-y-auto">
+                <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100">
+                    <h4 class="font-bold text-sm mb-1">New Conversation</h4>
+                    <p class="text-xs text-gray-500">We typically reply in a few minutes.</p>
+                    <button class="mt-3 bg-secondary text-white text-xs px-4 py-2 rounded-full flex items-center gap-2 hover:bg-black transition-colors">
+                        Start Chat <i data-lucide="send" class="w-3 h-3"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- Footer -->
+            <div class="p-3 bg-white border-t border-gray-100 flex items-center gap-2">
+                <button class="text-gray-400 hover:text-secondary"><i data-lucide="paperclip" class="w-5 h-5"></i></button>
+                <input type="text" placeholder="Send a message..." class="flex-grow text-sm outline-none text-gray-700 placeholder-gray-400" />
+                <button class="text-[#FFC107] hover:text-orange-600"><i data-lucide="send" class="w-5 h-5"></i></button>
+            </div>
+        </div>
+        <!-- Trigger Button -->
+        <button id="chat-trigger" class="w-[50px] h-[50px] rounded-full bg-[#FFC107] text-secondary shadow-xl flex items-center justify-center transition-all duration-300 hover:scale-110 hover:brightness-110 focus:outline-none fab-hover">
+            <i data-lucide="message-circle" class="w-6 h-6 fill-current"></i>
+        </button>
+    </div>
+
+    <!-- Floating Action Buttons (Bottom Right) -->
+    <div class="fixed bottom-8 right-8 z-40 flex flex-col gap-[15px] items-center">
+        <!-- Back to Top -->
+        <button id="scroll-top-btn" class="w-[50px] h-[50px] rounded-full text-white shadow-xl flex items-center justify-center transition-all duration-300 transform fab-hover focus:outline-none opacity-0 translate-y-10 invisible pointer-events-none" style="background-color: #FF6B00;" aria-label="Back to Top">
+            <i data-lucide="arrow-up" class="w-6 h-6" stroke-width="2.5"></i>
+        </button>
+        <a href="contact.html" class="w-[50px] h-[50px] rounded-full text-white shadow-xl flex items-center justify-center transition-all duration-300 transform fab-hover focus:outline-none" style="background-color: #FF6B00;" aria-label="Contact Support">
+            <i data-lucide="mail" class="w-6 h-6" stroke-width="2.5"></i>
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-[#222] text-white pt-16 pb-8">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
+                <p>&copy; 2024 BikeShop Theme. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

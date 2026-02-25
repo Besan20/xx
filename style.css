@@ -1,0 +1,113 @@
+/* Global Styles */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&family=Source+Sans+3:wght@400;600&display=swap');
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: #1a1a1a;
+}
+
+/* Typography Utilities */
+.font-playfair {
+  font-family: 'Playfair Display', serif;
+}
+.font-source {
+  font-family: 'Source Sans 3', sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* Helper Classes for Javascript Interaction */
+.tab-active {
+  color: #ff5200;
+}
+.tab-indicator {
+  display: none;
+}
+.tab-active .tab-indicator {
+  display: block;
+}
+
+.gallery-thumb-active {
+  border-color: #ff5200;
+  opacity: 1;
+  --tw-ring-color: #ff5200;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-width: 1px;
+  box-shadow: 0 0 0 1px #ff5200;
+}
+
+/* Floating Action Button Hover Effects */
+.fab-hover:hover {
+  transform: scale(1.1);
+  filter: brightness(1.1);
+}
+
+/* Chat Widget Animations */
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.chat-open {
+  animation: slideUpFade 0.3s ease-out forwards;
+  display: block;
+}
+
+.chat-hidden {
+  display: none;
+}
+
+/* Contact Page Specifics */
+.contact-icon-circle {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+.contact-icon-circle:hover {
+  transform: scale(1.1);
+}
+
+/* Bestsellers Scroll Animation */
+@keyframes scroll-text {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-scroll-text {
+  display: flex;
+  width: fit-content;
+  animation: scroll-text 20s linear infinite;
+}
+
+.text-outline {
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.2);
+  color: transparent;
+}
